@@ -1,26 +1,181 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
+/* react-calendar basic styling */
+.react-calendar {
+  width: 100%;
+  max-width: 350px; /* Adjust as needed */
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.125em;
+  padding: 1rem;
+}
+
+.react-calendar__navigation {
+  display: flex;
+  margin-bottom: 1em;
+}
+
+.react-calendar__navigation button {
+  min-width: 44px;
+  background: none;
+  font-size: 1.2em;
+  font-weight: bold;
+  border-radius: 8px;
+  color: #333;
+  padding: 0.5em;
+  transition: background-color 0.2s;
+}
+
+.react-calendar__navigation button:enabled:hover,
+.react-calendar__navigation button:enabled:focus {
+  background-color: #f0f0f0;
+}
+
+.react-calendar__navigation__arrow {
+  color: #555;
+  font-size: 1.5em;
+}
+
+.react-calendar__month-view__weekdays {
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 0.75em;
+  color: #777;
+  margin-bottom: 0.5em;
+}
+
+.react-calendar__month-view__weekdays__weekday abbr {
+  text-decoration: none;
+}
+
+.react-calendar__tile {
+  background: none;
+  text-align: center;
+  padding: 0.7em 0.5em;
+  border-radius: 8px;
+  transition: background-color 0.2s, color 0.2s;
+  position: relative;
+}
+
+.react-calendar__tile:enabled:hover,
+.react-calendar__tile:enabled:focus {
+  background-color: #e6e6e6;
+}
+
+.react-calendar__tile--now {
+  background: #28a745; /* Green for today */
+  color: white;
+  font-weight: bold;
+}
+
+.react-calendar__tile--now:enabled:hover,
+.react-calendar__tile--now:enabled:focus {
+  background: #218838; /* Darker green on hover */
+}
+
+/* Custom styles for marked dates */
+.react-calendar__tile.marked-date {
+  background-color: #ff6b6b; /* Red for marked */
+  color: white;
+  font-weight: bold;
+}
+
+.react-calendar__tile.marked-date:enabled:hover,
+.react-calendar__tile.marked-date:enabled:focus {
+  background-color: #e05252;
+}
+
+/* Visually disable marked dates for adding new tasks */
+.react-calendar__tile.marked-date {
+  cursor: not-allowed !important; /* Override default cursor */
+  pointer-events: none; /* Prevent click events */
+  opacity: 0.7; /* Slightly dim it */
+}
+
+/* Styles for the agenda view */
+.agenda-day-header {
+  font-weight: bold;
+  color: #333;
+  padding: 0.5rem 0;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+.agenda-task-item {
+  background-color: #fce8e6; /* Light red for tasks */
+  border-left: 4px solid #fa8c8c; /* Red border */
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #555;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+/* Add this to your existing globals.css */
+.agenda-day-header.text-green-600 {
+  color: #28a745 !important; /* Match react-calendar's today color */
+}
+
+/* Also, update the agenda-task-item background for consistency with the new image */
+.agenda-task-item {
+  background-color: #fef2f2; /* Light red/pinkish, inspired by your image */
+  border-left: 4px solid #ef4444; /* Red border */
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #555;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Add a class for marking the current date within the week in the Agenda view */
+/* This is if you want a visual cue like the image's yellow highlight for the day */
+.agenda-day-header.highlighted-day {
+  background-color: #fffde7; /* Light yellow */
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+}
+
+/* For the today highlight in the calendar, ensure it's distinct */
+.react-calendar__tile--now {
+  background: #ffd700; /* Gold for today */
+  color: #333;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+}
+
+.react-calendar__tile--now:enabled:hover,
+.react-calendar__tile--now:enabled:focus {
+  background: #e6c200; /* Darker gold on hover */
+}
+/* Add this to your existing globals.css */
+
+.react-calendar__tile--disabled {
+  background-color: #f8f8f8 !important; /* Lighter background for disabled */
+  color: #cccccc !important; /* Lighter text color */
+  cursor: not-allowed !important;
+  opacity: 0.8;
+}
+
+/* Ensure marked-date also has correct disabled styling if it's in the past */
+.react-calendar__tile.marked-date.react-calendar__tile--disabled {
+  background-color: #ffcccc !important; /* Lighter red for disabled marked dates */
+  color: #ff6b6b !important; /* Keep the red color, but slightly faded */
+  opacity: 0.7;
+}
+
+/* For the today highlight in the calendar, ensure it's distinct (from previous update) */
+.react-calendar__tile--now {
+  background: #ffd700; /* Gold for today */
+  color: #333;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+}
+
+.react-calendar__tile--now:enabled:hover,
+.react-calendar__tile--now:enabled:focus {
+  background: #e6c200; /* Darker gold on hover */
 }
