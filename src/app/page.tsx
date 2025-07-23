@@ -78,7 +78,7 @@ const Home = () => {
             markedDates={markedDates} // Still pass markedDates for visual marking
             currentWeekStart={currentWeekStart} // Pass this to highlight week in calendar
           />
-          <div className="mt-4 border border-gray-400 rounded-lg p-4 bg-white">
+          <div className="mt-4  border border-gray-400 rounded-lg p-4 bg-white">
             <h3 className="text-lg font-semibold text-gray-800 mb-3">
               Upcoming Tasks
             </h3>
@@ -101,6 +101,11 @@ const Home = () => {
                     time={
                       event.time || `${event.start || ""} - ${event.end || ""}`
                     }
+                    onDelete={() => {
+                      if (confirm("Delete this task?")) {
+                        removeEvent(event.dateString, event.id);
+                      }
+                    }}
                   />
                 ))}
 

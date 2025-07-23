@@ -86,7 +86,7 @@ const handleDateClick = (date) => {
     return (
         <div className="w-full md:w-auto flex justify-center items-center">
             <Calendar
-                onChange={handleDateClick} // Changed from onChange to onClickDay
+                
                 onClickDay={handleDateClick}
                 value={value}
                 locale="en-US"
