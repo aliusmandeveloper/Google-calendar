@@ -1,14 +1,12 @@
-// src/pages/index.js
 "use client";
 
 import React, { useState, useCallback } from "react";
 import CalendarView from "./components/CalendarView";
 import WeeklyGridView from "./components/WeeklyGridView";
 import TaskItem from "./components/TaskItem";
-import AddTaskModal from "./components/AddTaskModal"; // Import the new modal component
+import AddTaskModal from "./components/AddTaskModal";
 import { useCalendarData } from "./hooks/useCalendarData";
 
-// Local type definition (used only internally)
 const getLocalDateString = (date) => {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -34,8 +32,8 @@ const Home = () => {
   });
 
   const [selectedDate, setSelectedDate] = useState(today);
-  const [isModalOpen, setIsModalOpen] = useState(false); // State for modal visibility
-  const [modalDate, setModalDate] = useState(null); // Date for which modal is opened
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalDate, setModalDate] = useState(null);
 
   const {
     markedDates,
@@ -46,19 +44,16 @@ const Home = () => {
 
   const selectedDateEvents = getEventsForDate(selectedDate);
 
-  // Function to open the modal for a specific date
   const openAddTaskModal = useCallback((date) => {
     setModalDate(date);
     setIsModalOpen(true);
   }, []);
 
-  // Function to close the modal
   const closeAddTaskModal = useCallback(() => {
     setIsModalOpen(false);
     setModalDate(null);
   }, []);
 
-  // Function to save event from modal
   const handleSaveEvent = useCallback((eventDetails) => {
     if (modalDate) {
       const dateString = getLocalDateString(modalDate);
@@ -67,10 +62,8 @@ const Home = () => {
     closeAddTaskModal();
   }, [modalDate, addEvent, closeAddTaskModal]);
 
-
   const handleAddEventFromGrid = useCallback(
     (date, eventDetails) => {
-      // This handler is now simplified as it just receives eventDetails directly
       const dateString = getLocalDateString(date);
       addEvent(dateString, eventDetails);
     },
@@ -81,26 +74,22 @@ const Home = () => {
     setCurrentWeekStart(newWeekStartDate);
   }, []);
 
-  // Updated handleCalendarDateChange to open modal instead of prompt
   const handleCalendarDateChange = useCallback(
     (date) => {
-      setSelectedDate(date); // Always set selected date on click
-      // Automatically shift week in WeeklyGridView
+      setSelectedDate(date);
       const startOfWeek = new Date(date);
       startOfWeek.setDate(date.getDate() - date.getDay());
       startOfWeek.setHours(0, 0, 0, 0);
       setCurrentWeekStart(startOfWeek);
 
-      // Open modal if clicked date is today or future, and not disabled
       const todayStart = getTodayStart();
       const clickedDateStart = new Date(date);
-      clickedDateStart.setHours(0,0,0,0);
+      clickedDateStart.setHours(0, 0, 0, 0);
 
-      if (clickedDateStart >= todayStart) { // Only allow adding to today/future
-          openAddTaskModal(date);
+      if (clickedDateStart >= todayStart) {
+        openAddTaskModal(date);
       } else {
-          // You might want to show a read-only view of past events here
-          alert("You can't add tasks to past dates from the calendar.");
+        alert("You can't add tasks to past dates from the calendar.");
       }
     },
     [openAddTaskModal]
@@ -114,7 +103,7 @@ const Home = () => {
         {/* Left Panel */}
         <div className="w-full md:w-1/3 flex flex-col gap-6 p-4 md:p-6 bg-gray-50 rounded-lg shadow-inner">
           <CalendarView
-            onDateChange={handleCalendarDateChange} // This now opens the modal
+            onDateChange={handleCalendarDateChange}
             markedDates={markedDates}
             currentWeekStart={currentWeekStart}
             selectedDate={selectedDate}
@@ -136,7 +125,7 @@ const Home = () => {
                     key={event.id}
                     title={event.title}
                     date={getLocalDateString(selectedDate)}
-                    time={`${event.start || ''} - ${event.end || ''}`} // Use start/end for time
+                    time={`${event.start || ""} - ${event.end || ""}`}
                     onDelete={() => {
                       if (confirmDelete()) {
                         removeEvent(getLocalDateString(selectedDate), event.id);
@@ -159,20 +148,18 @@ const Home = () => {
                   events.map((event) => ({
                     ...event,
                     dateString,
-                    // Use event.start and event.end for sorting date comparison
-                    // Provide a default if start/end are missing
-                    sortDate: new Date(`${dateString}T${event.start || '00:00'}:00`),
+                    sortDate: new Date(`${dateString}T${event.start || "00:00"}:00`),
                   }))
                 )
-                .sort((a, b) => a.sortDate.getTime() - b.sortDate.getTime())
+                .sort((a, b) => a.sortDate - b.sortDate)
                 .filter(({ sortDate }) => sortDate >= today)
-                .slice(0, 5) // Display top 5 upcoming tasks
+                .slice(0, 5)
                 .map((event) => (
                   <TaskItem
                     key={event.id}
                     title={event.title}
                     date={event.dateString}
-                    time={`${event.start || ''} - ${event.end || ''}`} // Use start/end for time
+                    time={`${event.start || ""} - ${event.end || ""}`}
                     onDelete={() => {
                       if (confirmDelete()) {
                         removeEvent(event.dateString, event.id);
@@ -185,7 +172,7 @@ const Home = () => {
                 .flatMap(([dateString, events]) =>
                   events.map((event) => ({
                     ...event,
-                    sortDate: new Date(`${dateString}T${event.start || '00:00'}:00`),
+                    sortDate: new Date(`${dateString}T${event.start || "00:00"}:00`),
                   }))
                 )
                 .filter(({ sortDate }) => sortDate >= today).length === 0 && (
@@ -195,26 +182,24 @@ const Home = () => {
           </div>
         </div>
 
-        {/* Right Panel (Weekly Grid View) */}
+        {/* Right Panel */}
         <div className="w-full md:w-2/3">
           <WeeklyGridView
             currentWeekStart={currentWeekStart}
             events={markedDates}
-            onAddEvent={openAddTaskModal} // WeeklyGridView will now also open the modal
+            onAddEvent={openAddTaskModal}
             onWeekNavigation={handleWeekNavigation}
-            onDeleteEvent={removeEvent} // Pass removeEvent to grid for potential delete
-            selectedDate={selectedDate} // Pass selected date to highlight column
-            onDateSelect={(date) => { // This callback is from WeeklyGridView when a date column is clicked
+            onDeleteEvent={removeEvent}
+            selectedDate={selectedDate}
+            onDateSelect={(date) => {
               setSelectedDate(date);
-              // We might not want to open modal on every column click, but rather on time slot click
-              // For now, let's just set selected date
             }}
           />
         </div>
       </div>
 
       {/* Add Task Modal */}
-      {modalDate && ( // Only render if modalDate is set
+      {modalDate && (
         <AddTaskModal
           isOpen={isModalOpen}
           onClose={closeAddTaskModal}
