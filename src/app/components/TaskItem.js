@@ -30,7 +30,7 @@ const TaskItem = ({ date, title, time, onDelete }) => {
         </button>
       )}
 
-      <div className="flex justify-between items-center mb-1">
+      <div className="flex justify-between items-center mt-3 mb-1">
         <span className="text-base font-semibold">{formattedDate}</span> {/* Smaller font */}
         <span className="text-sm font-medium">{formattedDay}</span> {/* Smaller font */}
       </div>
