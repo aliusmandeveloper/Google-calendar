@@ -1,5 +1,7 @@
+// src/components/WeeklyGridView.js
 "use client";
-import React, { useState, useEffect } from "react";
+
+import React from "react";
 
 // Helper to get a date string in YYYY-MM-DD format based on local time
 const getLocalDateString = (date) => {
@@ -12,11 +14,13 @@ const getLocalDateString = (date) => {
 const WeeklyGridView = ({
   currentWeekStart,
   events,
-  onAddEvent,
+  onAddEvent, // This will now be openAddTaskModal from Home.js
   onWeekNavigation,
+  onDeleteEvent, // For deleting events directly from the grid
+  selectedDate, // To highlight the selected date's column
+  onDateSelect, // Callback for when a day header is clicked
 }) => {
-  // 7 AM to 5 PM (11 hourly slots)
-  const displayHours = Array.from({ length: 11 }, (_, i) => i + 7);
+  const displayHours = Array.from({ length: 11 }, (_, i) => i + 7); // 7 AM to 5 PM
 
   const days = [];
   for (let i = 0; i < 7; i++) {
@@ -30,38 +34,26 @@ const WeeklyGridView = ({
   today.setHours(0, 0, 0, 0);
 
   const handleTimeSlotClick = (date, hour) => {
-    // Ensure that clicking a past slot doesn't allow adding events unless specifically desired
-    if (date < today) {
-      alert("Cannot add events to past dates.");
-      return;
+    const clickedDate = new Date(date);
+    clickedDate.setHours(0,0,0,0);
+
+    if (clickedDate < today) {
+        alert("Cannot add events to past dates.");
+        return;
     }
 
-    const title = prompt(
-      `Enter event title for ${date.toLocaleDateString()} at ${String(
-        hour
-      ).padStart(2, "0")}:00:`
-    );
-    if (title) {
-      const defaultStartTime = `${String(hour).padStart(2, "0")}:00`;
-      const defaultEndTime = `${String(hour + 1).padStart(2, "0")}:00`; // Suggest next hour
+    // Call the onAddEvent prop, which is openAddTaskModal in Home.js
+    // It will receive the date and will then open the modal
+    onAddEvent(date); // Just pass the date, modal will handle specific time suggestion if needed
+  };
 
-      const startTime = prompt(
-        `Enter start time (e.g., ${defaultStartTime}):`,
-        defaultStartTime
-      );
-      const endTime = prompt(
-        `Enter end time (e.g., ${defaultEndTime}):`,
-        defaultEndTime
-      );
-
-      // Basic validation for prompts - check if user provided *some* value
-      if (startTime && endTime) {
-        onAddEvent(date, { title, start: startTime, end: endTime });
-      } else {
-        alert("Both start and end times are required to create an event.");
-      }
+  const handleDeleteClick = (e, dateString, eventId) => {
+    e.stopPropagation(); // Prevent time slot click
+    if (confirm("Are you sure you want to delete this event?")) {
+        onDeleteEvent(dateString, eventId);
     }
   };
+
 
   return (
     <div className="flex-1 p-4 md:p-6 bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
@@ -104,7 +96,6 @@ const WeeklyGridView = ({
           </button>
         </div>
         <div className="flex space-x-2">
-          {/* Day/Week/Month buttons - currently only Week is implemented */}
           <button className="px-4 py-2 rounded-md text-gray-700 bg-gray-100 cursor-not-allowed text-sm">
             Day
           </button>
@@ -119,24 +110,24 @@ const WeeklyGridView = ({
 
       {/* Weekday Headers */}
       <div className="grid grid-cols-[50px_repeat(7,1fr)] gap-px bg-gray-200 border-b border-gray-200">
-        <div className="col-span-1 p-2 text-xs text-gray-500 text-right"></div>{" "}
-        {/* Empty corner for time axis */}
+        <div className="col-span-1 p-2 text-xs text-gray-500 text-right"></div>
         {days.map((date) => (
           <div
             key={getLocalDateString(date)}
-            className={`p-2 text-center text-sm font-semibold ${
-              getLocalDateString(date) === getLocalDateString(today)
-                ? "text-blue-600"
-                : "text-gray-700"
+            className={`p-2 text-center text-sm font-semibold cursor-pointer hover:bg-gray-100 ${
+              getLocalDateString(date) === getLocalDateString(today) ? "text-blue-600" : "text-gray-700"
+            } ${
+              selectedDate && getLocalDateString(date) === getLocalDateString(selectedDate)
+                ? "bg-gray-200" // Highlight selected date column
+                : ""
             }`}
+            onClick={() => onDateSelect(date)} // Call onDateSelect when day header is clicked
           >
-            <div className="text-xs">
-              {date.toLocaleDateString("en-US", { weekday: "short" })}
-            </div>
+            <div className="text-xs">{date.toLocaleDateString("en-US", { weekday: "short" })}</div>
             <div
               className={`text-xl ${
                 getLocalDateString(date) === getLocalDateString(today)
-                  ? "bg-blue-100 rounded-full w-8 h-8 flex items-center justify-center"
+                  ? "bg-blue-100 rounded-full  w-8 h-8 flex items-center justify-center"
                   : ""
               }`}
             >
@@ -156,18 +147,11 @@ const WeeklyGridView = ({
                 key={hour}
                 className="h-[60px] flex items-start justify-end pr-2 text-xs text-gray-500 border-b border-gray-200 relative"
               >
-                {hour > 12
-                  ? `${hour - 12} PM`
-                  : hour === 12
-                  ? "12 PM"
-                  : `${hour} AM`}
-                {/* Horizontal grid lines */}
+                {hour > 12 ? `${hour - 12} PM` : hour === 12 ? "12 PM" : `${hour} AM`}
                 <div className="absolute left-0 right-0 top-0 h-px bg-gray-200"></div>
               </div>
             ))}
-            {/* Last hour line for the bottom */}
             <div className="h-[60px] flex items-start justify-end pr-2 text-xs text-gray-500 relative">
-              {/* This is for the line at the end of the last hour slot */}
               <div className="absolute left-0 right-0 top-0 h-px bg-gray-200"></div>
             </div>
           </div>
@@ -177,12 +161,13 @@ const WeeklyGridView = ({
             const dateString = getLocalDateString(date);
             const dailyEvents = events[dateString] || [];
             const isTodayColumn = dateString === getLocalDateString(today);
+            const isSelectedColumn = selectedDate && dateString === getLocalDateString(selectedDate);
 
             return (
               <div
                 key={dateString}
-                className={`relative border-r border-gray-200 ${
-                  isTodayColumn ? "bg-blue-50" : ""
+                className={`relative border-r border-gray-200 ${isTodayColumn ? "bg-blue-50" : ""} ${
+                  isSelectedColumn ? "bg-gray-100" : "" // Distinct highlight for selected column
                 }`}
               >
                 {/* Clickable Time Slots */}
@@ -190,9 +175,8 @@ const WeeklyGridView = ({
                   <div
                     key={`${dateString}-${hour}`}
                     className="h-[60px] border-b border-gray-200 cursor-pointer hover:bg-gray-100 transition-colors relative"
-                    onClick={() => handleTimeSlotClick(date, hour)}
+                    onClick={() => handleTimeSlotClick(date, hour)} // Opens modal
                   >
-                    {/* Optional: Current time indicator */}
                     {isTodayColumn && hour === today.getHours() && (
                       <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-red-500 z-10">
                         <div className="absolute -left-1 -top-1 w-3 h-3 bg-red-500 rounded-full"></div>
@@ -203,16 +187,12 @@ const WeeklyGridView = ({
 
                 {/* Render Events */}
                 {dailyEvents.map((event) => {
-                  // Provide default empty string for start/end if they are undefined/null
-                  const eventStart = event.start || "";
-                  const eventEnd = event.end || "";
+                  const eventStart = event.start || "00:00"; // Default
+                  const eventEnd = event.end || "00:00";   // Default
 
-                  // Check if split is safe
                   if (!eventStart.includes(":") || !eventEnd.includes(":")) {
-                    console.warn(
-                      `Invalid time format for event ID ${event.id}: start=${eventStart}, end=${eventEnd}`
-                    );
-                    return null; // Don't render event if times are malformed
+                    console.warn(`Invalid time format for event ID ${event.id}: start=${event.start}, end=${event.end}`);
+                    return null;
                   }
 
                   const [startHourStr, startMinuteStr] = eventStart.split(":");
@@ -223,48 +203,42 @@ const WeeklyGridView = ({
                   const endHour = parseInt(endHourStr);
                   const endMinute = parseInt(endMinuteStr);
 
-                  // Calculate position and height
-                  const gridStartHour = displayHours[0]; // e.g., 7 AM
-                  const topOffset =
-                    (startHour - gridStartHour) * 60 + (startMinute / 60) * 60;
-
-                  const durationHours =
-                    endHour + endMinute / 60 - (startHour + startMinute / 60);
-                  const height = durationHours * 60;
-
-                  // Basic validation for events outside display hours
-                  if (
-                    startHour < gridStartHour ||
-                    startHour > displayHours[displayHours.length - 1] + 1
-                  ) {
-                    return null; // Don't render events outside the visible time range
-                  }
-                  if (
-                    isNaN(startHour) ||
-                    isNaN(startMinute) ||
-                    isNaN(endHour) ||
-                    isNaN(endMinute)
-                  ) {
-                    console.warn(
-                      `Time parsing failed for event ID ${event.id}. Check start/end values.`
-                    );
+                  if (isNaN(startHour) || isNaN(startMinute) || isNaN(endHour) || isNaN(endMinute)) {
+                    console.warn(`Time parsing failed for event ID ${event.id}. Check start/end values.`);
                     return null;
                   }
+
+                  const gridStartHour = displayHours[0];
+                  const topOffset = ((startHour - gridStartHour) * 60) + (startMinute / 60) * 60;
+
+                  const durationHours = (endHour + endMinute / 60) - (startHour + startMinute / 60);
+                  const height = durationHours * 60;
+
+                  if (startHour < gridStartHour || startHour >= displayHours[displayHours.length - 1] + 1) {
+                      return null; // Don't render events fully outside the visible time range
+                  }
+
 
                   return (
                     <div
                       key={event.id}
-                      className="absolute left-1 right-1 bg-red-400 text-white rounded-md p-1 text-xs overflow-hidden z-20 shadow-sm"
+                      className="absolute left-1 right-1 bg-red-400 text-white rounded-md p-1 text-xs overflow-hidden z-20 shadow-sm group"
                       style={{
                         top: `${topOffset}px`,
                         height: `${height}px`,
-                        minHeight: "20px", // Minimum height for very short events
+                        minHeight: '20px'
                       }}
                     >
                       <div className="font-semibold">{event.title}</div>
-                      <div>
-                        {event.start} - {event.end}
-                      </div>
+                      <div>{event.start} - {event.end}</div>
+                      {/* Delete button on hover for events */}
+                      <button
+                        onClick={(e) => handleDeleteClick(e, dateString, event.id)}
+                        className="absolute top-1 right-1 text-white opacity-0 group-hover:opacity-100 transition-opacity"
+                        aria-label="Delete event"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-trash-2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+                      </button>
                     </div>
                   );
                 })}

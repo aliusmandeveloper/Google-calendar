@@ -179,3 +179,99 @@
 .react-calendar__tile--now:enabled:focus {
   background: #e6c200; /* Darker gold on hover */
 }
+
+
+.react-calendar {
+  @apply border border-gray-300 rounded-lg shadow-sm p-2 w-full;
+}
+
+.react-calendar__tile--now {
+  @apply bg-blue-100 text-blue-800;
+}
+
+.react-calendar__tile--active {
+  @apply bg-blue-500 text-white;
+}
+
+.marked-date {
+  @apply bg-green-100 text-green-800;
+}
+.marked-date {
+    @apply bg-green-100 text-green-800 rounded-full;
+}
+
+.marked-date abbr {
+    @apply font-bold;
+}
+
+.current-week {
+    @apply bg-blue-50;
+}
+
+.selected-date {
+    @apply bg-blue-200 border-2 border-blue-500;
+}
+
+/* src/styles/globals.css */
+
+/* existing styles... */
+
+/* Highlight for selected date in CalendarView */
+.react-calendar__tile.selected-date-highlight {
+  background-color: #ffe0b2 !important; /* Light orange/yellow, like in image_2ec023.png */
+  color: #e65100 !important; /* Darker text */
+  font-weight: bold;
+}
+
+.react-calendar__tile.selected-date-highlight:enabled:hover,
+.react-calendar__tile.selected-date-highlight:enabled:focus {
+  background-color: #ffcc80 !important; /* Slightly darker on hover */
+}
+
+/* Ensure marked-date also takes precedence or is combined well */
+.react-calendar__tile.marked-date {
+  background-color: #fee2e2; /* Light red/pink */
+  color: #dc2626; /* Red text */
+  font-weight: bold;
+}
+
+/* Combination for marked and selected */
+.react-calendar__tile.marked-date.selected-date-highlight {
+  background-color: #ffab91 !important; /* Blend of red and orange */
+  color: #bf360c !important;
+}
+
+/* Task Item styling from previous updates, adjusted for new image */
+.agenda-task-item {
+    background-color: #fef2f2; /* Light red/pinkish, inspired by your image */
+    border-left: 4px solid #ef4444; /* Red border */
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #555;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* Z-index for modal to ensure it's on top */
+.fixed.inset-0.bg-black.bg-opacity-50 {
+  z-index: 1000; /* Ensure modal is above other content */
+}
+
+/* Adjust WeeklyGridView event styling if needed to match image */
+/* Events already have bg-red-400 which is close to image */
+/* You might want a subtle border */
+.weekly-grid-event { /* This is the class on the event div */
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Remove default focus outline if it interferes with custom styling */
+*:focus {
+  outline: none;
+}
+
+/* Add custom focus styles if needed for accessibility */
+button:focus, input:focus, select:focus, textarea:focus {
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5); /* Example blue glow */
+}

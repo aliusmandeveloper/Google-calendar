@@ -52,6 +52,8 @@ my-calendar-app/
 │  │  │  │  ├─ [externals]_next_dist_shared_lib_no-fallback-error_external_d7a8835d.js.map
 │  │  │  │  ├─ [root-of-the-server]__2f33948e._.js
 │  │  │  │  ├─ [root-of-the-server]__2f33948e._.js.map
+│  │  │  │  ├─ [root-of-the-server]__3b86484c._.js
+│  │  │  │  ├─ [root-of-the-server]__3b86484c._.js.map
 │  │  │  │  ├─ [root-of-the-server]__44d00f79._.js
 │  │  │  │  ├─ [root-of-the-server]__44d00f79._.js.map
 │  │  │  │  ├─ [root-of-the-server]__50e51f29._.js
@@ -78,6 +80,10 @@ my-calendar-app/
 │  │  │  │  ├─ [root-of-the-server]__94979971._.js.map
 │  │  │  │  ├─ [root-of-the-server]__993d28f6._.js
 │  │  │  │  ├─ [root-of-the-server]__993d28f6._.js.map
+│  │  │  │  ├─ [root-of-the-server]__ac0fcce8._.js
+│  │  │  │  ├─ [root-of-the-server]__ac0fcce8._.js.map
+│  │  │  │  ├─ [root-of-the-server]__b59fbc60._.js
+│  │  │  │  ├─ [root-of-the-server]__b59fbc60._.js.map
 │  │  │  │  ├─ [root-of-the-server]__c22ba255._.js
 │  │  │  │  ├─ [root-of-the-server]__c22ba255._.js.map
 │  │  │  │  ├─ [root-of-the-server]__c75c51b7._.js
@@ -100,6 +106,8 @@ my-calendar-app/
 │  │  │  │  ├─ node_modules_@floating-ui_react_dist_d7777e42._.js.map
 │  │  │  │  ├─ node_modules_1400c2c9._.js
 │  │  │  │  ├─ node_modules_1400c2c9._.js.map
+│  │  │  │  ├─ node_modules_2a4b9698._.js
+│  │  │  │  ├─ node_modules_2a4b9698._.js.map
 │  │  │  │  ├─ node_modules_345eb0b9._.js
 │  │  │  │  ├─ node_modules_345eb0b9._.js.map
 │  │  │  │  ├─ node_modules_451cd2ad._.js
@@ -193,6 +201,8 @@ my-calendar-app/
 │  │  │  │  └─ _error.js
 │  │  │  ├─ _01f48b92._.js
 │  │  │  ├─ _01f48b92._.js.map
+│  │  │  ├─ _be6f5a96._.js
+│  │  │  ├─ _be6f5a96._.js.map
 │  │  │  ├─ _be8977ea._.js
 │  │  │  ├─ _be8977ea._.js.map
 │  │  │  ├─ _e69f0d32._.js
@@ -219,6 +229,8 @@ my-calendar-app/
 │  │  │  ├─ node_modules_@floating-ui_react_dist_c1a64d8e._.js.map
 │  │  │  ├─ node_modules_@swc_helpers_cjs_8e433861._.js
 │  │  │  ├─ node_modules_@swc_helpers_cjs_8e433861._.js.map
+│  │  │  ├─ node_modules_13893e3f._.js
+│  │  │  ├─ node_modules_13893e3f._.js.map
 │  │  │  ├─ node_modules_705e3980._.js
 │  │  │  ├─ node_modules_705e3980._.js.map
 │  │  │  ├─ node_modules_71442985._.js
@@ -281,6 +293,8 @@ my-calendar-app/
 │  │  │  ├─ pages__error_50fcf3db._.js
 │  │  │  ├─ pages__error_50fcf3db._.js.map
 │  │  │  ├─ pages__error_5771e187._.js
+│  │  │  ├─ src_app_024217c1._.js
+│  │  │  ├─ src_app_024217c1._.js.map
 │  │  │  ├─ src_app_24c20d8e._.js
 │  │  │  ├─ src_app_24c20d8e._.js.map
 │  │  │  ├─ src_app_2680f61a._.js
@@ -291,6 +305,8 @@ my-calendar-app/
 │  │  │  ├─ src_app_72a86261._.js.map
 │  │  │  ├─ src_app_9ad9d963._.js
 │  │  │  ├─ src_app_9ad9d963._.js.map
+│  │  │  ├─ src_app_cdd7da4c._.js
+│  │  │  ├─ src_app_cdd7da4c._.js.map
 │  │  │  ├─ src_app_components_CalendarView_df244567.js
 │  │  │  ├─ src_app_components_CalendarView_df244567.js.map
 │  │  │  ├─ src_app_favicon_ico_mjs_f9cadd25._.js
@@ -331,10 +347,8 @@ my-calendar-app/
 ├─ src/
 │  └─ app/
 │     ├─ components/
-│     │  ├─ AgendaView.js
 │     │  ├─ CalendarView.js
-│     │  ├─ TaskItem.js
-│     │  └─ WeeklyGridView.js
+│     │  └─ TaskItem.js
 │     ├─ hooks/
 │     │  └─ useCalendarData.js
 │     ├─ favicon.ico
